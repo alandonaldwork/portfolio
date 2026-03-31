@@ -1,214 +1,174 @@
-import React, { useState, useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { SendIcon, CheckCircleIcon, MailIcon, MapPinIcon, PhoneIcon } from 'lucide-react';
-import NebulaBackground from './NebulaBackground';
-import BackgroundEffects from './BackgroundEffects';
-import Starfield from './StarFied';
-export function Contact() {
-  const ref = useRef(null);
-  const {
-    scrollYProgress
-  } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start']
-  });
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
-  const rotateX = useTransform(scrollYProgress, [0, 0.5, 1], [20, 0, -20]);
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
-      setFormData({
-        name: '',
-        email: '',
-        subject: '',
-        message: ''
-      });
-    }, 3000);
+import React, { useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { Mail, Phone, Linkedin } from 'lucide-react';
+const TiltCard = ({ icon: Icon, label, value, onClick, delay }: any) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const mouseXSpring = useSpring(x);
+  const mouseYSpring = useSpring(y);
+  const rotateX = useTransform(mouseYSpring, [-0.5, 0.5], ['10deg', '-10deg']);
+  const rotateY = useTransform(mouseXSpring, [-0.5, 0.5], ['-10deg', '10deg']);
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    const xPct = mouseX / width - 0.5;
+    const yPct = mouseY / height - 0.5;
+    x.set(xPct);
+    y.set(yPct);
   };
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
   };
-  return <section id="contact" className="py-5 bg-primary relative overflow-hidden" ref={ref} style={{
-    perspective: '1500px'
-  }}>
-    <Starfield />
-    <BackgroundEffects opacity={0.6} zIndex={0} showParticles={true} numParticles={30} />
+  return (
+    <motion.div
+      initial={{
+        scale: 0.8,
+        opacity: 0
+      }}
+      whileInView={{
+        scale: 1,
+        opacity: 1
+      }}
+      transition={{
+        duration: 0.7,
+        ease: [0.34, 1.56, 0.64, 1],
+        delay
+      }}
+      viewport={{
+        once: true
+      }}
+      style={{
+        perspective: 1000
+      }}
+      className="w-full">
 
-    {/* 3D Background */}
-    {/* <motion.div className="absolute inset-0 opacity-10" style={{
-      y: useTransform(scrollYProgress, [0, 1], [0, 150])
-    }}>
-      <div className="absolute bottom-20 left-20 w-96 h-96 bg-accent rounded-full blur-3xl" />
-    </motion.div> */}
+      <motion.div
+        ref={ref}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        onClick={onClick}
+        style={{
+          rotateX,
+          rotateY,
+          transformStyle: 'preserve-3d'
+        }}
+        className="bg-surface border border-white/10 rounded-2xl p-8 hover:border-accent/40 transition-colors duration-300 cursor-pointer flex flex-col items-center text-center gap-4 h-full"
+        data-cursor="hover">
 
-    <div className="max-w-6xl mx-auto px-6 relative z-10">
-      <motion.div style={{
-        rotateX,
-        y: useTransform(scrollYProgress, [0, 0.3], [100, 0])
-      }} className="text-center mb-16">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-primary">
-          Get In Touch
-        </h2>
-        <motion.div className="w-20 h-1 bg-gradient-to-r bg-accent mx-auto mb-4" style={{
-          scaleX: useTransform(scrollYProgress, [0, 0.2], [0, 1])
-        }} />
-        <p className="text-secondary text-lg max-w-2xl mx-auto">
-          Have a project in mind? Let's discuss how we can work together
-        </p>
+        <div
+          style={{
+            transform: 'translateZ(50px)'
+          }}>
+
+          <Icon size={32} className="text-accent mb-2" />
+        </div>
+        <div
+          style={{
+            transform: 'translateZ(30px)'
+          }}>
+
+          <div className="text-xs font-mono text-muted uppercase tracking-widest mb-2">
+            {label}
+          </div>
+          <div className="text-[#f0f0f0] font-medium truncate w-full max-w-[200px] md:max-w-none">
+            {value}
+          </div>
+        </div>
       </motion.div>
+    </motion.div>);
 
-      <div className="grid md:grid-cols-2 gap-12" style={{
-        transformStyle: 'preserve-3d'
-      }}>
-        {/* Contact Info - 3D Cards */}
-        <motion.div style={{
-          x: useTransform(scrollYProgress, [0.2, 0.6], [-100, 0]),
-          rotateY: useTransform(scrollYProgress, [0.2, 0.6], [-20, 0]),
-          z: useTransform(scrollYProgress, [0.2, 0.6], [-50, 0]),
-          transformStyle: 'preserve-3d'
-        }} className="space-y-8">
-          <div>
-            <h3 className="text-2xl font-bold mb-6 text-primary">
-              Let's Connect
-            </h3>
-            <p className="text-secondary leading-relaxed mb-8">
-              I'm always interested in hearing about new projects and
-              opportunities. Whether you have a question or just want to say
-              hi, feel free to reach out!
-            </p>
-          </div>
+};
+export function Contact() {
+  const titleWords = "Let's Build Something".split(' ');
+  return (
+    <section
+      id="contact"
+      className="min-h-screen py-32 px-6 flex flex-col items-center justify-center bg-[#0a0a0a]">
 
-          <div className="space-y-6">
-            {[{
-              Icon: MailIcon,
-              label: 'Email',
-              value: 'alandonaldwork04@gmail.com'
-            }, {
-              Icon: PhoneIcon,
-              label: 'Phone',
-              value: '+1 (555) 123-4567'
-            }, {
-              Icon: MapPinIcon,
-              label: 'Location',
-              value: 'San Francisco, CA'
-            }].map(({
-              Icon,
-              label,
-              value
-            }, index) => <motion.div key={label} initial={{
-              opacity: 0,
-              x: -20
-            }} whileInView={{
-              opacity: 1,
-              x: 0
-            }} transition={{
-              duration: 0.4,
-              delay: index * 0.1
-            }} viewport={{
-              once: true
-            }} whileHover={{
-              scale: 1.05,
-              rotateY: 5,
-              z: 30
-            }} style={{
-              transform: `translateZ(${index * 10}px)`,
-              transformStyle: 'preserve-3d'
-            }} className="flex items-center gap-4 p-4 bg-elevated rounded-xl border border-custom hover:shadow-custom-md transition-shadow">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-5 h-5 text-primary" />
-                </div>
-                <div>
-                  <div className="text-sm text-tertiary">{label}</div>
-                  <div className="font-medium text-primary">{value}</div>
-                </div>
-              </motion.div>)}
-          </div>
-        </motion.div>
+      <div className="text-center mb-16">
+        <h2 className="font-heading text-[clamp(36px,6vw,72px)] font-bold text-[#f0f0f0] flex flex-wrap justify-center gap-4 mb-6">
+          {titleWords.map((word, i) =>
+            <motion.div
+              key={i}
+              initial={{
+                y: -80,
+                opacity: 0
+              }}
+              whileInView={{
+                y: 0,
+                opacity: 1
+              }}
+              transition={{
+                type: 'spring',
+                stiffness: 120,
+                damping: 10,
+                delay: i * 0.15
+              }}
+              viewport={{
+                once: true
+              }}>
 
-        {/* 3D Contact Form */}
-        <motion.div style={{
-          x: useTransform(scrollYProgress, [0.2, 0.6], [100, 0]),
-          rotateY: useTransform(scrollYProgress, [0.2, 0.6], [20, 0]),
-          z: useTransform(scrollYProgress, [0.2, 0.6], [-50, 0]),
-          transformStyle: 'preserve-3d'
-        }}>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {[{
-              id: 'name',
-              label: 'Name',
-              type: 'text'
-            }, {
-              id: 'email',
-              label: 'Email',
-              type: 'email'
-            }, {
-              id: 'subject',
-              label: 'Subject',
-              type: 'text'
-            }].map((field, index) => <motion.div key={field.id} style={{
-              transform: `translateZ(${index * 5}px)`
-            }}>
-              <label htmlFor={field.id} className="block text-sm font-medium text-secondary mb-2">
-                {field.label}
-              </label>
-              <motion.input type={field.type} id={field.id} name={field.id} value={formData[field.id as keyof typeof formData]} onChange={handleChange} required className="w-full px-4 py-3 bg-elevated border-2 border-custom rounded-xl text-primary focus:border-accent focus:outline-none transition-colors" whileFocus={{
-                scale: 1.02,
-                z: 20
-              }} />
-            </motion.div>)}
-
-            <motion.div style={{
-              transform: 'translateZ(15px)'
-            }}>
-              <label htmlFor="message" className="block text-sm font-medium text-secondary mb-2">
-                Message
-              </label>
-              <motion.textarea id="message" name="message" value={formData.message} onChange={handleChange} required rows={5} className="w-full px-4 py-3 bg-elevated border-2 border-custom rounded-xl text-primary focus:border-accent focus:outline-none transition-colors resize-none" whileFocus={{
-                scale: 1.02,
-                z: 20
-              }} />
+              {word}
             </motion.div>
+          )}
+        </h2>
 
-            <motion.button type="submit" className="w-full px-8 py-4 gradient-button font-medium rounded-xl flex items-center justify-center gap-2 relative overflow-hidden" whileHover={{
-              scale: 1.02,
-              z: 30,
-            }} whileTap={{
-              scale: 0.98
-            }} style={{
-              transform: 'translateZ(20px)'
-            }} disabled={isSubmitted}>
-              {isSubmitted ? <>
-                <motion.div initial={{
-                  scale: 0
-                }} animate={{
-                  scale: 1
-                }} transition={{
-                  type: 'spring',
-                  stiffness: 200
-                }}>
-                  <CheckCircleIcon className="w-5 h-5" />
-                </motion.div>
-                Message Sent!
-              </> : <>
-                Send Message
-                <SendIcon className="w-5 h-5" />
-              </>}
-            </motion.button>
-          </form>
-        </motion.div>
+        <motion.p
+          initial={{
+            opacity: 0
+          }}
+          whileInView={{
+            opacity: 1
+          }}
+          transition={{
+            duration: 1,
+            delay: 0.6
+          }}
+          viewport={{
+            once: true
+          }}
+          className="text-muted font-mono">
+
+          Chennai, Tamil Nadu · Open to opportunities
+        </motion.p>
       </div>
-    </div>
-  </section>;
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mx-auto">
+        <TiltCard
+          icon={Mail}
+          label="Email"
+          value="alandonaldwork04@gmail.com"
+          onClick={() =>
+            window.location.href = 'mailto:alandonaldwork04@gmail.com'
+          }
+          delay={0.2} />
+
+        <TiltCard
+          icon={Phone}
+          label="Phone"
+          value="9344210732"
+          onClick={() => window.location.href = 'tel:9344210732'}
+          delay={0.4} />
+
+        <TiltCard
+          icon={Linkedin}
+          label="LinkedIn"
+          value="linkedin.com/in/alan-donald"
+          onClick={() =>
+            window.open(
+              'https://linkedin.com/in/alan-donald-84873323a',
+              '_blank'
+            )
+          }
+          delay={0.6} />
+
+      </div>
+    </section>);
+
 }

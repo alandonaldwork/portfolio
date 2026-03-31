@@ -1,226 +1,371 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import Starfield from './StarFied';
-import BackgroundEffects from './BackgroundEffects';
+import React, { useEffect, useRef } from 'react';
+import { motion } from 'framer-motion';
+import {
+  Code2,
+  Database,
+  Server,
+  Terminal,
+  Layers,
+  Activity } from
+'lucide-react';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+const skills1 = [
+'Java',
+'Spring Boot',
+'Microservices',
+'REST APIs',
+'GraphQL',
+'gRPC',
+'Hibernate',
+'JPA'];
 
+const skills2 = [
+'PostgreSQL',
+'MySQL',
+'Redis',
+'Kafka',
+'RabbitMQ',
+'Docker',
+'AWS',
+'Jenkins'];
+
+const skills3 = [
+'SonarQube',
+'Grafana',
+'Zipkin',
+'Loki',
+'Spring Security',
+'JWT',
+'JUnit',
+'Mockito'];
+
+const SkillPill = ({ children }: {children: React.ReactNode;}) =>
+<span className="border border-white/10 text-muted text-sm px-4 py-1.5 rounded-full font-mono hover:border-accent hover:text-accent transition-colors duration-300 cursor-default">
+    {children}
+  </span>;
+
+const FlipCard = ({ icon: Icon, title, tools, index }: any) => {
+  const isMobile = useMediaQuery('(max-width: 768px)');
+  return (
+    <motion.div
+      initial={{
+        opacity: 0,
+        y: 40,
+        rotateX: 15
+      }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+        rotateX: 0
+      }}
+      viewport={{
+        once: true,
+        margin: '-80px'
+      }}
+      transition={{
+        duration: 0.6,
+        delay: index * 0.1,
+        ease: [0.76, 0, 0.24, 1]
+      }}
+      className="relative h-56 w-full [perspective:1000px] cursor-pointer group"
+      data-cursor="hover"
+      onClick={(e) => {
+        if (isMobile) {
+          e.currentTarget.
+          querySelector('.inner-card')?.
+          classList.toggle('[transform:rotateY(180deg)]');
+        }
+      }}>
+      
+      <div
+        className={`inner-card w-full h-full transition-transform duration-700 [transform-style:preserve-3d] ${!isMobile ? 'group-hover:[transform:rotateY(180deg)]' : ''}`}>
+        
+        <div className="absolute inset-0 [backface-visibility:hidden] bg-surface rounded-xl border border-white/5 flex flex-col items-center justify-center gap-4">
+          <Icon size={40} className="text-accent" />
+          <h3 className="font-heading text-lg text-[#f0f0f0]">{title}</h3>
+        </div>
+        <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] bg-surface-2 rounded-xl border border-accent/20 p-6 flex flex-col justify-center items-center text-center">
+          <ul className="font-mono text-sm text-accent space-y-3 w-full">
+            {tools.map((tool: any, i: number) =>
+            <li key={i} className="flex flex-col items-center gap-1.5 w-full">
+                <span>{tool.name}</span>
+                <div className="flex gap-1">
+                  {[...Array(5)].map((_, j) =>
+                <div
+                  key={j}
+                  className={`w-1.5 h-1.5 rounded-full ${j < tool.level ? 'bg-accent' : 'bg-white/10'}`} />
+
+                )}
+                </div>
+              </li>
+            )}
+          </ul>
+        </div>
+      </div>
+    </motion.div>);
+
+};
 export function Skills() {
-  const ref = useRef(null);
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start']
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
-  const rotateX = useTransform(scrollYProgress, [0, 0.5, 1], [20, 0, -20]);
-
-  const skillCategories = [
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    let interval: NodeJS.Timeout;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting && titleRef.current) {
+          let iteration = 0;
+          const originalText = titleRef.current.dataset.value || 'The Arsenal';
+          clearInterval(interval);
+          interval = setInterval(() => {
+            if (!titleRef.current) return;
+            titleRef.current.innerText = originalText.
+            split('').
+            map((letter, index) => {
+              if (index < iteration) return originalText[index];
+              return letters[Math.floor(Math.random() * 26)];
+            }).
+            join('');
+            if (iteration >= originalText.length) {
+              clearInterval(interval);
+            }
+            iteration += 1 / 3;
+          }, 30);
+          observer.disconnect();
+        }
+      },
+      {
+        threshold: 0.5
+      }
+    );
+    if (titleRef.current) observer.observe(titleRef.current);
+    return () => {
+      clearInterval(interval);
+      observer.disconnect();
+    };
+  }, []);
+  const cards = [
+  {
+    icon: Code2,
+    title: 'Languages',
+    tools: [
     {
-      name: 'Frontend Development',
-      skills: [
-        { name: 'Angular', level: 85, icon: '🔺' },
-        { name: 'React', level: 95, icon: '⚛️' },
-        { name: 'Kotlin', level: 90, icon: '🅺' },
-        { name: 'Tailwind CSS', level: 92, icon: '🌬️' }
-      ]
+      name: 'Java 8/11/17',
+      level: 5
     },
     {
-      name: 'Backend Development',
-      skills: [
-        { name: 'Java / Spring Boot', level: 93, icon: '☕' },
-        { name: 'Microservices Architecture', level: 88, icon: '🧩' },
-        { name: 'PostgreSQL', level: 90, icon: '🐘' },
-        { name: 'Redis', level: 85, icon: '🔴' }
-      ]
+      name: 'SQL',
+      level: 4
     },
     {
-      name: 'DevOps & Tools',
-      skills: [
-        { name: 'Docker', level: 87, icon: '🐳' },
-        { name: 'AWS', level: 84, icon: '☁️' },
-        { name: 'CI/CD', level: 89, icon: '🔄' },
-        { name: 'Git', level: 95, icon: '📦' }
-      ]
-    }
-  ];
+      name: 'JavaScript',
+      level: 3
+    }]
+
+  },
+  {
+    icon: Layers,
+    title: 'Frameworks',
+    tools: [
+    {
+      name: 'Spring Boot',
+      level: 5
+    },
+    {
+      name: 'Spring Cloud',
+      level: 4
+    },
+    {
+      name: 'Hibernate',
+      level: 4
+    }]
+
+  },
+  {
+    icon: Database,
+    title: 'Databases',
+    tools: [
+    {
+      name: 'PostgreSQL',
+      level: 4
+    },
+    {
+      name: 'MySQL',
+      level: 4
+    },
+    {
+      name: 'Redis',
+      level: 3
+    }]
+
+  },
+  {
+    icon: Server,
+    title: 'Architecture',
+    tools: [
+    {
+      name: 'Microservices',
+      level: 5
+    },
+    {
+      name: 'Kafka',
+      level: 3
+    },
+    {
+      name: 'RabbitMQ',
+      level: 4
+    }]
+
+  },
+  {
+    icon: Terminal,
+    title: 'DevOps',
+    tools: [
+    {
+      name: 'Docker',
+      level: 4
+    },
+    {
+      name: 'AWS (EC2, S3)',
+      level: 3
+    },
+    {
+      name: 'Jenkins',
+      level: 3
+    }]
+
+  },
+  {
+    icon: Activity,
+    title: 'Monitoring',
+    tools: [
+    {
+      name: 'Grafana',
+      level: 4
+    },
+    {
+      name: 'Loki',
+      level: 3
+    },
+    {
+      name: 'Zipkin',
+      level: 3
+    }]
+
+  }];
+
+  const practices = [
+  'Clean Code',
+  'SOLID Principles',
+  'TDD',
+  '12-Factor App',
+  'CI/CD',
+  'Agile/Scrum'];
 
   return (
     <section
-      id="skills"
-      className="py-32 bg-primary relative overflow-hidden"
-      ref={ref}
-      style={{ perspective: '1500px' }}
-    >
-      <Starfield />
-      <BackgroundEffects opacity={0.6} zIndex={0} showParticles={true} numParticles={30} />
-
-      {/* Background Blur */}
-      <motion.div
-        className="absolute inset-0 opacity-10"
-        style={{
-          y: useTransform(scrollYProgress, [0, 1], [0, -150])
-        }}
-      >
-        <div className="absolute bottom-40 left-40 w-96 h-96 bg-accent rounded-full blur-3xl" />
-      </motion.div>
-
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
-        {/* Heading */}
-        <motion.div
-          style={{
-            rotateX,
-            y: useTransform(scrollYProgress, [0, 0.2], [80, 0])
+      id="arsenal"
+      className="min-h-screen py-32 overflow-hidden bg-[#0a0a0a]">
+      
+      <div className="max-w-7xl mx-auto px-6 mb-20">
+        <h2
+          ref={titleRef}
+          data-value="The Arsenal"
+          className="font-heading text-4xl md:text-6xl font-bold text-[#f0f0f0] font-mono uppercase tracking-widest mb-6">
+          
+          The Arsenal
+        </h2>
+        <motion.p
+          initial={{
+            opacity: 0,
+            y: 20
           }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 text-primary">
-            Technical Skills
-          </h2>
+          whileInView={{
+            opacity: 1,
+            y: 0
+          }}
+          viewport={{
+            once: true
+          }}
+          transition={{
+            duration: 0.6,
+            delay: 0.4
+          }}
+          className="text-muted font-mono text-sm md:text-base max-w-2xl">
+          
+          Building resilient, scalable backend systems with battle-tested tools.
+        </motion.p>
+      </div>
 
-          <motion.div
-            className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto mb-4"
-            style={{ scaleX: useTransform(scrollYProgress, [0, 0.2], [0, 1]) }}
-          />
+      <div className="mb-24 space-y-8 group">
+        <div className="flex gap-4 animate-marquee whitespace-nowrap group-hover:[animation-play-state:paused]">
+          {[...skills1, ...skills1, ...skills1].map((s, i) =>
+          <SkillPill key={i}>{s}</SkillPill>
+          )}
+        </div>
+        <div className="flex gap-4 animate-marquee-reverse whitespace-nowrap group-hover:[animation-play-state:paused] ml-[-50%]">
+          {[...skills2, ...skills2, ...skills2].map((s, i) =>
+          <SkillPill key={i}>{s}</SkillPill>
+          )}
+        </div>
+        <div className="flex gap-4 animate-marquee whitespace-nowrap group-hover:[animation-play-state:paused] ml-[-25%]">
+          {[...skills3, ...skills3, ...skills3].map((s, i) =>
+          <SkillPill key={i}>{s}</SkillPill>
+          )}
+        </div>
+      </div>
 
-          <p className="text-secondary text-lg max-w-2xl mx-auto">
-            Proficient in modern technologies and frameworks across the full development stack
-          </p>
-        </motion.div>
-
-        {/* Skill Cards */}
-        <div className="grid md:grid-cols-3 gap-8 auto-rows-fr">
-          {skillCategories.map((category, categoryIndex) => {
-            const cardY = useTransform(scrollYProgress, [0.2, 0.6], [100 + categoryIndex * 30, -50]);
-            const cardRotateY = useTransform(scrollYProgress, [0.2, 0.6], [-15 + categoryIndex * 5, 0]);
-            const cardZ = useTransform(scrollYProgress, [0.2, 0.6], [-100, categoryIndex * 20]);
-
-            return (
-              <motion.div
-                key={category.name}
-                className="cursor-pointer perspective-1500"
-                whileHover={{
-                  scale: 1.05,
-                  translateY: -10, // slight lift
-                  rotateX: 5,
-                  rotateY: 10,
-                }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              >
-                <motion.div
-                  className="bg-elevated p-8 rounded-2xl shadow-custom-lg border border-custom flex flex-col h-full"
-                  style={{
-                    y: cardY,
-                    rotateY: cardRotateY,
-                    translateZ: cardZ,
-                    transformStyle: "preserve-3d",
-                  }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  <h3 className="text-xl font-bold mb-6 text-primary">{category.name}</h3>
-
-                  <div className="space-y-6 flex-1">
-                    {category.skills.map((skill, skillIndex) => (
-                      <motion.div
-                        key={skill.name}
-                        initial={{ opacity: 0, x: -20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.4, delay: skillIndex * 0.1 }}
-                        viewport={{ once: true }}
-                      >
-                        <div className="flex items-center justify-between mb-2">
-                          <div className="flex items-center gap-2">
-                            <motion.span
-                              className="text-2xl"
-                              whileHover={{ scale: 1.3, rotate: 360, translateZ: 30 }}
-                              transition={{ type: "spring", stiffness: 300 }}
-                              style={{ display: "inline-block", transformStyle: "preserve-3d" }}
-                            >
-                              {skill.icon}
-                            </motion.span>
-                            <span className="text-sm font-medium text-primary">{skill.name}</span>
-                          </div>
-                          <span className="text-sm text-secondary">{skill.level}%</span>
-                        </div>
-
-                        <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                          <motion.div
-                            className="h-full bg-gradient-to-r from-primary to-accent rounded-full"
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${skill.level}%` }}
-                            transition={{
-                              duration: 1.2,
-                              delay: skillIndex * 0.1 + 0.3,
-                              type: "spring",
-                              stiffness: 120,
-                              damping: 15,
-                            }}
-                            viewport={{ once: true }}
-                          />
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
-                </motion.div>
-              </motion.div>
-            );
-          })}
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-24">
+          {cards.map((card, index) =>
+          <FlipCard key={index} {...card} index={index} />
+          )}
         </div>
 
+        <div className="flex flex-col items-center">
+          <motion.h3
+            initial={{
+              opacity: 0,
+              y: 20
+            }}
+            whileInView={{
+              opacity: 1,
+              y: 0
+            }}
+            viewport={{
+              once: true
+            }}
+            className="font-mono text-accent text-sm uppercase tracking-widest mb-8">
+            
+            Certifications & Practices
+          </motion.h3>
 
-
-        {/* Other Technologies */}
-        <motion.div
-          style={{
-            y: useTransform(scrollYProgress, [0.4, 0.8], [100, -50]),
-            rotateX: useTransform(scrollYProgress, [0.4, 0.8], [10, -10])
-          }}
-          className="mt-5"
-        >
-          <h3 className="text-2xl font-bold mb-6 text-center text-primary">
-            Other Technologies
-          </h3>
-
-          <div className="flex flex-wrap justify-center gap-3" style={{ transformStyle: 'preserve-3d' }}>
-            {[
-              "Spring Security",
-              "Spring Batch",
-              "gRPC",
-              "GraphQL",
-              "REST API",
-              "Microservices",
-              "WebSocket",
-              "Liquibase",
-              "MongoDB",
-              "MicroFrontend",
-              "Module Federation",
-              "Bucket4j (with Redis)",
-              "Kubernetes",
-              "Jenkins",
-              "Agile",
-              "Grafana",
-              "Prometheus",
-              "Elasticsearch"
-            ].map((tech, index) => (
-              <motion.span
-                key={tech}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.2, ease: "easeOut", delay: index * 0.06 }}
-                whileHover={{
-                  scale: 1.18,
-                  y: -12,
-                  boxShadow: "0 0 15px rgba(100, 200, 255, 0.5)"
-                }}
-                viewport={{ once: true }}
-                style={{ transform: `translateZ(${(index % 3) * 10}px)` }}
-                className="px-4 py-2 bg-elevated rounded-full text-sm font-medium text-secondary border border-custom shadow-custom-sm transition-shadow"
-              >
-                {tech}
-              </motion.span>
-            ))}
+          <div className="flex flex-wrap justify-center gap-4 max-w-4xl">
+            {practices.map((practice, i) =>
+            <motion.div
+              key={i}
+              initial={{
+                opacity: 0,
+                scale: 0.9
+              }}
+              whileInView={{
+                opacity: 1,
+                scale: 1
+              }}
+              viewport={{
+                once: true
+              }}
+              transition={{
+                duration: 0.4,
+                delay: i * 0.1
+              }}
+              className="px-6 py-3 rounded-xl border border-white/10 bg-surface text-[#f0f0f0] font-heading text-sm md:text-base hover:border-accent/50 hover:bg-surface-2 transition-all duration-300">
+              
+                {practice}
+              </motion.div>
+            )}
           </div>
-        </motion.div>
+        </div>
       </div>
-    </section>
-  );
+    </section>);
+
 }

@@ -1,154 +1,202 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { BriefcaseIcon } from 'lucide-react';
-import BackgroundEffects from './BackgroundEffects';
+import React from 'react';
+import { motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useGSAP } from '../hooks/useGSAP';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+gsap.registerPlugin(ScrollTrigger);
 export function Experience() {
-  const ref = useRef(null);
-  const {
-    scrollYProgress
-  } = useScroll({
-    target: ref,
-    offset: ['start end', 'end start']
-  });
-  const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
-  const rotateX = useTransform(scrollYProgress, [0, 0.5, 1], [15, 0, -15]);
-  const experiences = [{
-    title: 'Senior Full-Stack Developer',
-    company: 'Freelance Project',
-    period: '2022 - Present',
-    description: 'Leading development of enterprise SaaS platform serving 100k+ users. Architected microservices infrastructure and mentored junior developers.',
-    achievements: ['Reduced API response time by 60% through optimization', 'Implemented CI/CD pipeline reducing deployment time by 80%', 'Led team of 5 developers on major product redesign']
-  }, {
-    title: 'Full-Stack Developer',
-    company: 'Freelance Project',
-    period: '2020 - 2022',
-    description: 'Developed customer-facing web applications and internal tools. Collaborated with design team to implement pixel-perfect interfaces.',
-    achievements: ['Built real-time analytics dashboard processing 1M+ events daily', 'Improved application performance by 40% through code refactoring', 'Integrated payment systems handling $2M+ in transactions']
-  }, {
-    title: 'Junior Developer',
-    company: 'Freelance Project',
-    period: '2019 - 2020',
-    description: 'Contributed to multiple client projects across various industries. Gained experience in agile development and modern web technologies.',
-    achievements: ['Developed responsive web applications for 10+ clients', 'Implemented RESTful APIs and database schemas', 'Participated in code reviews and pair programming sessions']
-  }];
-  return <section id="experience" className="py-32 relative overflow-hidden" ref={ref} style={{
-    perspective: '1200px'
-  }}>
-    <BackgroundEffects opacity={0.5} zIndex={0} showParticles={true} numParticles={30} />
-    {/* 3D Background */}
-    <motion.div className="absolute inset-0 opacity-10" style={{
-      y: useTransform(scrollYProgress, [0, 1], [-100, 100])
-    }}>
-      <div className="absolute top-20 left-20 w-72 h-72 bg-primary rounded-full blur-3xl" />
-    </motion.div>
+  const isMobile = useMediaQuery('(max-width: 768px)');
+  useGSAP(() => {
+    if (isMobile) return;
+    gsap.to('.timeline-line', {
+      width: '100%',
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.timeline',
+        start: 'top 60%',
+        end: 'bottom 60%',
+        scrub: 1
+      }
+    });
+    gsap.from('.timeline-node', {
+      scale: 0,
+      ease: 'back.out(2)',
+      stagger: 0.2,
+      scrollTrigger: {
+        trigger: '.timeline',
+        start: 'top 50%'
+      }
+    });
+    gsap.from('.milestone-card-odd', {
+      x: -80,
+      opacity: 0,
+      stagger: 0.2,
+      scrollTrigger: {
+        trigger: '.timeline',
+        start: 'top 50%'
+      }
+    });
+    gsap.from('.milestone-card-even', {
+      x: 80,
+      opacity: 0,
+      stagger: 0.2,
+      scrollTrigger: {
+        trigger: '.timeline',
+        start: 'top 50%'
+      }
+    });
+  }, [isMobile]);
+  const milestones = [
+    {
+      metric: '99.9%',
+      label: 'Uptime',
+      desc: 'Spring Boot systems with JPA optimization — 40% DB response time reduction'
+    },
+    {
+      metric: '30%',
+      label: 'Latency cut',
+      desc: 'Hybrid REST + gRPC + GraphQL API layer for complex data queries'
+    },
+    {
+      metric: '5+',
+      label: 'Services',
+      desc: 'Spring Cloud microservices with Eureka registry and API Gateway'
+    },
+    {
+      metric: 'Async',
+      label: 'Event pipelines',
+      desc: 'Kafka + RabbitMQ decoupled pipelines for high-throughput processing'
+    }];
 
-    <div className="max-w-5xl mx-auto px-6 relative z-10">
-      <motion.div style={{
-        rotateX,
-        y: useTransform(scrollYProgress, [0, 0.2], [50, 0])
-      }} className="text-center mb-16">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4 text-primary">
-          Work Experience
-        </h2>
-        <motion.div className="w-20 h-1 bg-gradient-to-r from-primary to-accent mx-auto" style={{
-          scaleX: useTransform(scrollYProgress, [0, 0.2], [0, 1])
-        }} />
+  return (
+    <section
+      id="experience"
+      className="min-h-screen py-32 px-6 max-w-7xl mx-auto">
+
+      <motion.h2
+        initial={{
+          rotateY: -90,
+          opacity: 0,
+          transformOrigin: 'right center'
+        }}
+        whileInView={{
+          rotateY: 0,
+          opacity: 1
+        }}
+        transition={{
+          duration: 0.8,
+          ease: [0.76, 0, 0.24, 1]
+        }}
+        viewport={{
+          once: true
+        }}
+        className="font-heading text-4xl md:text-6xl font-bold text-[#f0f0f0] mb-6">
+
+        Chapter One
+      </motion.h2>
+
+      <motion.div
+        initial={{
+          opacity: 0,
+          y: 20
+        }}
+        whileInView={{
+          opacity: 1,
+          y: 0
+        }}
+        transition={{
+          duration: 0.6,
+          delay: 0.3
+        }}
+        viewport={{
+          once: true
+        }}
+        className="text-muted font-mono text-sm md:text-base mb-24">
+
+        Revolite Infotech Private Limited · Chennai · Aug 2023 – Present
       </motion.div>
 
-      <div className="relative" style={{
-        transformStyle: 'preserve-3d'
-      }}>
-        {/* 3D Timeline line */}
-        <motion.div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary via-accent to-primary" style={{
-          scaleY: useTransform(scrollYProgress, [0.2, 0.8], [0, 1]),
-          transformOrigin: 'top',
-          transform: 'translateZ(20px)'
-        }} />
+      {isMobile ?
+        <div className="flex flex-col gap-8 relative before:absolute before:inset-y-0 before:left-[15px] before:w-[2px] before:bg-white/10">
+          {milestones.map((m, i) =>
+            <motion.div
+              key={i}
+              initial={{
+                opacity: 0,
+                x: -20
+              }}
+              whileInView={{
+                opacity: 1,
+                x: 0
+              }}
+              viewport={{
+                once: true
+              }}
+              transition={{
+                delay: i * 0.1
+              }}
+              className="relative pl-12">
 
-        <div className="space-y-12">
-          {experiences.map((exp, index) => {
-            const itemY = useTransform(scrollYProgress, [0.2 + index * 0.15, 0.5 + index * 0.15], [100, 0]);
-            const itemRotateY = useTransform(scrollYProgress, [0.2 + index * 0.15, 0.5 + index * 0.15], [-20, 0]);
-            const itemZ = useTransform(scrollYProgress, [0.2 + index * 0.15, 0.5 + index * 0.15], [-100, 0]);
-            return <motion.div key={exp.company} style={{
-              y: itemY,
-              rotateY: itemRotateY,
-              z: itemZ,
-              transformStyle: 'preserve-3d'
-            }} className="relative pl-20">
-              {/* 3D Timeline dot */}
-              <motion.div className="absolute left-6 top-6 w-5 h-5 rounded-full bg-gradient-to-br from-primary to-accent shadow-lg" style={{
-                transform: 'translateZ(30px)'
-              }} whileHover={{
-                scale: 1.5,
-                rotate: 180
-              }} transition={{
-                type: 'spring',
-                stiffness: 300
-              }}>
-                <motion.div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary to-accent" animate={{
-                  scale: [1, 1.5, 1],
-                  opacity: [1, 0, 1]
-                }} transition={{
-                  duration: 2,
-                  repeat: Infinity,
-                  delay: index * 0.3
-                }} />
-              </motion.div>
+              <div className="absolute left-0 top-6 w-8 h-8 -translate-x-[2px] -translate-y-1/2 rounded-full bg-surface border-2 border-accent flex items-center justify-center">
+                <div className="w-2 h-2 rounded-full bg-accent" />
+              </div>
+              <div className="bg-surface border-l-2 border-accent rounded-r-xl p-5 w-full">
+                <div className="text-4xl font-heading font-bold text-accent">
+                  {m.metric}
+                </div>
+                <div className="text-xs font-mono text-muted uppercase tracking-widest mt-1">
+                  {m.label}
+                </div>
+                <div className="text-sm text-[#f0f0f0]/70 mt-3 leading-relaxed">
+                  {m.desc}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </div> :
 
-              <motion.div className="bg-elevated p-6 rounded-2xl shadow-custom-lg border border-custom hover:shadow-custom-xl transition-shadow" style={{
-                transform: 'translateZ(10px)'
-              }} whileHover={{
-                scale: 1.02,
-                rotateY: 5,
-                z: 50
-              }} transition={{
-                type: 'spring',
-                stiffness: 300
-              }}>
-                <div className="flex items-start justify-between mb-4 flex-wrap gap-2">
-                  <div>
-                    <h3 className="text-xl font-bold text-primary mb-1">
-                      {exp.title}
-                    </h3>
-                    {/* <div className="flex items-center gap-2 text-secondary">
-                      <BriefcaseIcon className="w-4 h-4" />
-                      <span className="font-medium">{exp.company}</span>
-                    </div> */}
+        <div className="timeline relative w-full py-32 h-[400px]">
+          <div className="absolute top-1/2 left-0 w-full h-[1px] bg-white/10 -translate-y-1/2" />
+          <div className="timeline-line absolute top-1/2 left-0 w-0 h-[1px] bg-accent -translate-y-1/2" />
+
+          {milestones.map((m, i) => {
+            const leftPos = `${12.5 + i * 25}%`;
+            const isTop = i % 2 === 0;
+            return (
+              <div
+                key={i}
+                className="absolute top-1/2 -translate-y-1/2"
+                style={{
+                  left: leftPos
+                }}>
+
+                <div className="timeline-node relative w-4 h-4 bg-accent rounded-full -translate-x-1/2 z-10 shadow-[0_0_15px_rgba(29,158,117,0.5)]" />
+
+                <div
+                  className={`absolute left-1/2 -translate-x-1/2 w-px bg-white/10 ${isTop ? 'bottom-full h-16' : 'top-full h-16'}`} />
+
+
+                <div
+                  className={`absolute left-1/2 -translate-x-1/2 ${isTop ? 'bottom-[calc(100%+4rem)]' : 'top-[calc(100%+4rem)]'} ${isTop ? 'milestone-card-odd' : 'milestone-card-even'}`}>
+
+                  <div className="bg-surface border-l-2 border-accent rounded-r-xl p-5 w-56 shadow-xl">
+                    <div className="text-4xl font-heading font-bold text-accent">
+                      {m.metric}
+                    </div>
+                    <div className="text-xs font-mono text-muted uppercase tracking-widest mt-1">
+                      {m.label}
+                    </div>
+                    <div className="text-sm text-[#f0f0f0]/70 mt-3 leading-relaxed">
+                      {m.desc}
+                    </div>
                   </div>
-                  <span className="px-4 py-1 bg-accent/10 gradient-text rounded-full text-sm font-medium border border-accent/20">
-                    {exp.period}
-                  </span>
                 </div>
+              </div>);
 
-                <p className="text-secondary mb-4 leading-relaxed">
-                  {exp.description}
-                </p>
-
-                <div className="space-y-2">
-                  {exp.achievements.map((achievement, i) => <motion.div key={i} initial={{
-                    opacity: 0,
-                    x: -20
-                  }} whileInView={{
-                    opacity: 1,
-                    x: 0
-                  }} transition={{
-                    duration: 0.3,
-                    delay: i * 0.1
-                  }} viewport={{
-                    once: true
-                  }} className="flex items-start gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-accent mt-2 flex-shrink-0" />
-                    <span className="text-sm text-secondary">
-                      {achievement}
-                    </span>
-                  </motion.div>)}
-                </div>
-              </motion.div>
-            </motion.div>;
           })}
         </div>
-      </div>
-    </div>
-  </section>;
+      }
+    </section>);
+
 }
