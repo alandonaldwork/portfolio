@@ -7,9 +7,9 @@ export function Footer() {
         <p className="text-sm text-muted font-mono mb-4">
           Alan Donald · Java Backend Developer · Chennai
         </p>
-        <p className="text-xs text-white/20">
+        {/* <p className="text-xs text-white/20">
           Built with React + GSAP + Framer Motion
-        </p>
+        </p> */}
       </div>
 
       <motion.div
@@ -22,7 +22,7 @@ export function Footer() {
           repeat: Infinity,
           ease: 'linear'
         }} />
-      
+
     </footer>);
 
 }
