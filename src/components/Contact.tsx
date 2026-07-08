@@ -149,12 +149,12 @@ export function Contact() {
           }
           delay={0.2} />
 
-        <TiltCard
+        {/* <TiltCard
           icon={Phone}
           label="Phone"
           value="9344210732"
           onClick={() => window.location.href = 'tel:9344210732'}
-          delay={0.4} />
+          delay={0.4} /> */}
 
         <TiltCard
           icon={Linkedin}
