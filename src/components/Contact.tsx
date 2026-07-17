@@ -139,7 +139,7 @@ export function Contact() {
         </motion.p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full max-w-3xl mx-auto">
         <TiltCard
           icon={Mail}
           label="Email"
@@ -148,13 +148,6 @@ export function Contact() {
             window.location.href = 'mailto:alandonaldwork04@gmail.com'
           }
           delay={0.2} />
-
-        {/* <TiltCard
-          icon={Phone}
-          label="Phone"
-          value="9344210732"
-          onClick={() => window.location.href = 'tel:9344210732'}
-          delay={0.4} /> */}
 
         <TiltCard
           icon={Linkedin}

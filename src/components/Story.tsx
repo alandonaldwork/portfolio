@@ -54,7 +54,7 @@ export function Story() {
     });
   }, []);
   const lines = [
-  '2.7 years ago, I wrote my first Spring Boot endpoint.',
+  '3 years ago, I wrote my first Spring Boot endpoint.',
   "Today, I architect systems that don't break at 3am.",
   "I've built insurance platforms that protect people,",
   'healthcare backends that connect doctors to patients,',
@@ -65,7 +65,7 @@ export function Story() {
 
   const stats = [
   {
-    value: '2.7+',
+    value: '3+',
     label: 'Years Exp'
   },
   {
