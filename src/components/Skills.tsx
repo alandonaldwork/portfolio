@@ -11,33 +11,36 @@ import {
 import { useMediaQuery } from '../hooks/useMediaQuery';
 const skills1 = [
 'Java',
-'Spring Boot',
-'Microservices',
-'REST APIs',
-'GraphQL',
-'gRPC',
+'JavaScript',
+'SQL',
+'Kotlin',
 'Hibernate',
-'JPA'];
+'Spring Boot',
+'Angular',
+'React'];
 
 const skills2 = [
 'PostgreSQL',
 'MySQL',
 'Redis',
-'Kafka',
-'RabbitMQ',
-'Docker',
-'AWS',
-'Jenkins'];
+'MongoDB',
+'Cassandra',
+'Microservices',
+'Event Driven',
+'Serverless',
+'MVC',
+'DDD'];
 
 const skills3 = [
-'SonarQube',
+'Docker',
+'Kubernetes',
+'AWS',
+'Jenkins',
 'Grafana',
 'Zipkin',
-'Loki',
-'Spring Security',
-'JWT',
-'JUnit',
-'Mockito'];
+'OpenTelemetry',
+'ELK',
+'Prometheus', 'SonarQube', 'Kafka', 'RabbitMQ', 'gRPC'];
 
 const SkillPill = ({ children }: {children: React.ReactNode;}) =>
 <span className="border border-white/10 text-muted text-sm px-4 py-1.5 rounded-full font-mono hover:border-accent hover:text-accent transition-colors duration-300 cursor-default">
@@ -149,7 +152,11 @@ export function Skills() {
     title: 'Languages',
     tools: [
     {
-      name: 'Java 8/11/17',
+      name: 'Java',
+      level: 5
+    },
+    {
+      name: 'JavaScript',
       level: 5
     },
     {
@@ -157,10 +164,9 @@ export function Skills() {
       level: 4
     },
     {
-      name: 'JavaScript',
+      name: 'Kotlin',
       level: 3
     }]
-
   },
   {
     icon: Layers,
@@ -171,14 +177,17 @@ export function Skills() {
       level: 5
     },
     {
-      name: 'Spring Cloud',
+      name: 'Hibernate',
+      level: 5
+    },
+    {
+      name: 'Angular',
       level: 4
     },
     {
-      name: 'Hibernate',
-      level: 4
+      name: 'React',
+      level: 3
     }]
-
   },
   {
     icon: Database,
@@ -186,17 +195,20 @@ export function Skills() {
     tools: [
     {
       name: 'PostgreSQL',
-      level: 4
+      level: 5
     },
     {
       name: 'MySQL',
       level: 4
     },
     {
-      name: 'Redis',
+      name: 'MongoDB / Cassandra',
       level: 3
+    },
+    {
+      name: 'Redis',
+      level: 4
     }]
-
   },
   {
     icon: Server,
@@ -207,14 +219,17 @@ export function Skills() {
       level: 5
     },
     {
-      name: 'Kafka',
-      level: 3
+      name: 'Event Driven',
+      level: 5
     },
     {
-      name: 'RabbitMQ',
+      name: 'Serverless / MVC',
+      level: 4
+    },
+    {
+      name: 'Domain Driven Design',
       level: 4
     }]
-
   },
   {
     icon: Terminal,
@@ -225,14 +240,17 @@ export function Skills() {
       level: 4
     },
     {
-      name: 'AWS (EC2, S3)',
+      name: 'AWS',
+      level: 4
+    },
+    {
+      name: 'Kubernetes',
       level: 3
     },
     {
       name: 'Jenkins',
       level: 3
     }]
-
   },
   {
     icon: Activity,
@@ -243,14 +261,13 @@ export function Skills() {
       level: 4
     },
     {
-      name: 'Loki',
-      level: 3
+      name: 'ELK / Prometheus',
+      level: 4
     },
     {
-      name: 'Zipkin',
+      name: 'Zipkin / OpenTelemetry',
       level: 3
     }]
-
   }];
 
   const practices = [
